@@ -1,7 +1,7 @@
 import { Plus, Building2 } from "lucide-react";
 import { useState } from "react";
 import ClientModal from "./ClientModal";
-import { clients } from "../types";
+import { clients } from "../MockData/Clients";
 
 const ClientsTable = () => {
   const [isOpenModal, setIsOpenModal] = useState(false);
@@ -34,44 +34,55 @@ const ClientsTable = () => {
               <thead>
                 <tr className="text-[10px] uppercase text-slate-400 font-black tracking-wider">
                   <th className="px-4 py-3">Cliente</th>
+                  <th className="px-4 py-3">Email</th>
+                  <th className="px-4 py-3">Teléfono</th>
                   <th className="px-4 py-3">RNC</th>
                   <th className="px-4 py-3">Estado</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-50">
-                {clients
-                  .map((client) => (
-                    <tr
-                      key={client.id}
-                      className="group hover:bg-slate-50/50 transition-all cursor-pointer"
-                    >
-                      <td className="px-4 py-4">
-                        <div className="flex items-center gap-3">
-                          <div className="w-8 h-8 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center">
-                            <Building2 size={16} />
-                          </div>
-                          <span className="text-xs font-bold text-slate-700 truncate max-w-[130px]">
-                            {client.name}
-                          </span>
+                {clients.map((client) => (
+                  <tr
+                    key={client.id}
+                    className="group hover:bg-slate-50/50 transition-all cursor-pointer"
+                  >
+                    <td className="px-4 py-4">
+                      <div className="flex items-center gap-3">
+                        <div className="w-8 h-8 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center">
+                          <Building2 size={16} />
                         </div>
-                      </td>
-                      <td className="px-4 py-4 font-mono text-[11px] text-slate-500 font-bold">
-                        {client.rnc}
-                      </td>
-                      <td className="px-4 py-4">
-                        <span
-                          className={`px-2 py-1 rounded-md text-[9px] font-black uppercase ${
-                            client.status === "Activo"
-                              ? "bg-emerald-50 text-emerald-600"
-                              : "bg-slate-100 text-slate-400"
-                          }`}
-                        >
-                          {client.status}
+                        <span className="text-xs font-bold text-slate-700 truncate max-w-[130px]">
+                          {client.name}
                         </span>
-                      </td>
-                    </tr>
-                  ))
-                  .slice(0, 5)}
+                      </div>
+                    </td>
+                    <td className="px-4 py-4">
+                      <span className="text-xs font-bold text-slate-700 truncate max-w-[130px]">
+                        {client.email}
+                      </span>
+                    </td>
+                    <td className="px-4 py-4">
+                      <span className="text-xs font-bold text-slate-700 truncate max-w-[130px]">
+                        {client.phoneNumber}
+                      </span>
+                    </td>
+                    <td className="px-4 py-4 font-mono text-[11px] text-slate-500 font-bold">
+                      {client.rnc}
+                    </td>
+
+                    <td className="px-4 py-4">
+                      <span
+                        className={`px-2 py-1 rounded-md text-[9px] font-black uppercase ${
+                          client.isActive
+                            ? "bg-emerald-50 text-emerald-600 border-emerald-100"
+                            : "bg-slate-100 text-slate-400 border-slate-200"
+                        }`}
+                      >
+                        {client.isActive ? "Activo" : "Inactivo"}
+                      </span>
+                    </td>
+                  </tr>
+                ))}
               </tbody>
             </table>
           </div>
