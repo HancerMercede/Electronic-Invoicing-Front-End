@@ -13,7 +13,6 @@ import {
 } from "lucide-react";
 
 const Topbar = () => {
-  // Estado para controlar qué pestaña está seleccionada
   const [activeTab, setActiveTab] = useState("Dashboard");
 
   const tabs = [
@@ -27,7 +26,6 @@ const Topbar = () => {
   return (
     <nav className="w-full h-16 bg-gradient-to-r from-[#0f172a] via-[#1e3a8a] to-[#1e1b4b] shadow-md border-b border-white/10 flex justify-center sticky top-0 z-50">
       <div className="w-full max-w-[1400px] flex items-center justify-between px-6">
-        {/* Lado Izquierdo: Branding */}
         <div className="flex items-center gap-4 min-w-[220px]">
           <div className="bg-white/10 p-2 rounded-lg border border-white/10 shadow-inner">
             <Zap className="text-yellow-400 fill-yellow-400" size={18} />
@@ -42,7 +40,6 @@ const Topbar = () => {
           </div>
         </div>
 
-        {/* CENTRO: Navegación Interactiva */}
         <div className="hidden lg:flex h-full items-center">
           {tabs.map((tab) => {
             const isSelected = activeTab === tab.name;

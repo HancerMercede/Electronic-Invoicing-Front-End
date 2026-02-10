@@ -21,7 +21,7 @@ const data = [
 
 const SalesChart = () => {
   return (
-    <div className="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 w-full h-[350px]">
+    <div className="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 w-full h-full">
       <div className="flex justify-between items-center mb-6">
         <div>
           <h3 className="text-sm font-black text-slate-900 uppercase tracking-widest">
