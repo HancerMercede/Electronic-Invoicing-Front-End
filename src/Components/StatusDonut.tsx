@@ -1,6 +1,3 @@
-import React from "react";
-import { CheckCircle2, AlertCircle, Clock } from "lucide-react";
-
 const StatusDonut = () => {
   const data = [
     { label: "Aceptados", value: 75, color: "#10b981" },
