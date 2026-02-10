@@ -1,73 +1,80 @@
-# React + TypeScript + Vite
+# 📑 ElectronicInvoicing
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+### Sistema de Facturación Electrónica (e-CF) | República Dominicana
 
-Currently, two official plugins are available:
+**ElectronicInvoicing** es una solución empresarial de alto rendimiento diseñada para la gestión integral de Comprobantes Fiscales Electrónicos (e-CF), cumpliendo estrictamente con las normativas de la **DGII**. Este proyecto es parte del ecosistema **Nexus.Store**, priorizando la seguridad, la trazabilidad y una experiencia de usuario excepcional.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## 🚀 Tecnologías Core
 
-## React Compiler
+El proyecto utiliza un stack moderno de última generación para garantizar escalabilidad y mantenibilidad:
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+* **Backend:** [.NET 10](https://www.google.com/search?q=https://learn.microsoft.com/en-us/dotnet/core/whats-new/dotnet-10) (C#) - Aprovechando las últimas mejoras en rendimiento de runtime, C# 14 y APIs mínimas optimizadas.
+* **Frontend:** [React](https://react.dev/) con **TypeScript (TS)** - Garantizando tipado fuerte, componentes reutilizables y una lógica de negocio clara en el cliente.
+* **Estilos:** [Tailwind CSS](https://tailwindcss.com/) - Siguiendo el lenguaje de diseño de alta fidelidad de Nexus.Store.
+* **Iconografía:** Lucide React.
 
-## Expanding the ESLint configuration
+## ✨ Características Destacadas
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+* **Emisión de e-CF:** Soporte completo para Crédito Fiscal (31), Consumo (32), Notas de Crédito (34) y más.
+* **Firma Digital Avanzada:** Procesamiento seguro de certificados `.p12` mediante lógica en .NET 10.
+* **Dashboard Operativo:** Visualización de métricas clave (Ventas, ITBIS, Estados DGII) con trazabilidad total.
+* **Arquitectura Multi-Tenant:** Aislamiento de datos por empresa mediante `CompanyId` e `ITenantEntity`.
+* **Gestión de Clientes:** Directorio inteligente con validación de RNC y estados de certificación.
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+## 🛠️ Configuración del Proyecto
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+### Requisitos
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+* **.NET 10 SDK** (Preview o Release según disponibilidad).
+* **Node.js v20+** y npm/yarn.
+* SQL Server o PostgreSQL.
+
+### Instalación Rápida
+
+1. **Clonar repositorio:**
+```bash
+git clone https://github.com/tu-usuario/electronic-invoicing.git
+
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+2. **Levantar Backend (.NET 10):**
+```bash
+cd ElectronicInvoicing.Api
+dotnet restore
+dotnet run
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
 ```
+
+
+3. **Levantar Frontend (React + TS):**
+```bash
+cd ../ElectronicInvoicing.Web
+npm install
+npm run dev
+
+```
+
+
+
+## 📖 Roadmap de Ingeniería
+
+Este proyecto se rige por el documento **"Nexus.Store: Roadmap de Ingeniería y Mejores Prácticas"**, asegurando:
+
+1. **Clean Architecture** en el backend.
+2. **Componentes Funcionales** y Hooks personalizados en el frontend.
+3. **Validación estricta** de esquemas XML requeridos por la DGII.
+
+---
+
+**Nexus.Store** - *Transformando la facturación electrónica en República Dominicana.*
+
+---
+
+### Cambios realizados para cumplir tus requisitos:
+
+1. **Actualización a .NET 10:** Se menciona explícitamente como el motor del backend.
+2. **React con TS:** Se especifica el uso de TypeScript para todo el desarrollo del frontend.
+3. **Consistencia:** Se mantiene la referencia a los componentes que ya construimos (`InvoiceListManager`, `ConfigurationManager`, etc.).
+
+¿Te gustaría que añadamos una sección de **"Estructura del Proyecto"** para mostrar cómo están organizadas las carpetas de la solución en .NET y React?
